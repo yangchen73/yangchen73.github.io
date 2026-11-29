@@ -25,3 +25,43 @@ if (backTop) {
   window.addEventListener('scroll', updateBackTop, { passive: true });
   updateBackTop();
 }
+
+const loopVideos = [...document.querySelectorAll('video[data-autoplay="true"]')];
+if (loopVideos.length) {
+  const isVisible = el => {
+    const r = el.getBoundingClientRect();
+    return r.bottom > 0 && r.top < (window.innerHeight || document.documentElement.clientHeight);
+  };
+  const tryPlay = video => {
+    if (video.dataset.userPaused === 'true') return;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.loop = true;
+    const p = video.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+  };
+  for (const video of loopVideos) {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.loop = true;
+    video.style.cursor = 'pointer';
+    video.addEventListener('click', () => {
+      if (video.paused) { delete video.dataset.userPaused; tryPlay(video); }
+      else { video.dataset.userPaused = 'true'; video.pause(); }
+    });
+    video.addEventListener('canplay', () => { if (isVisible(video)) tryPlay(video); });
+    if (isVisible(video)) tryPlay(video);
+  }
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const video = entry.target;
+        if (entry.isIntersecting) tryPlay(video);
+        else if (!video.paused) video.pause();
+      }
+    }, { threshold: 0.05 });
+    for (const video of loopVideos) observer.observe(video);
+  }
+}
