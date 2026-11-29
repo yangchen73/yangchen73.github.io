@@ -93,7 +93,7 @@ export default {
     { date: '2026.11', datetime: '2026-11', text: 'Released Neural Motion Generator (NMG), our demonstration-free closed-loop policy for ordered multi-constraint motion generation.', url: '' },
     { date: '2026.11', datetime: '2026-11', text: 'Spectral Skills received the Best Paper Award at the CoRL 2026 Workshop on Compositional Generalization for Real-World Robot Learning.', url: '' },
     { date: '2026.09', datetime: '2026-09', text: 'Our Spectral Skills preprint is out on arXiv and received the ROBOTIS Best Paper Award (1st Place) at the CompRobotis Workshop, IROS 2026.', url: '' },
-    { date: '2026.06', datetime: '2026-06', text: 'Joined Georgia Tech as a summer research intern, advised by Prof. Ye Zhao and Prof. Anqi Wu.', url: '' },
+    { date: '2026.06', datetime: '2026-06', text: 'Joined Georgia Tech as a summer research intern.', url: '' },
     { date: '2026.01', datetime: '2026-01', text: 'Joined DexForce as a research intern, working on EmbodiChain and robot learning.', url: '' },
   ],
   experience: [
