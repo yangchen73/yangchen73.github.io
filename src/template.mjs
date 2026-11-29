@@ -28,18 +28,25 @@ function media(project) {
   const width = Number.isInteger(m.width) && m.width > 0 ? m.width : 640;
   const height = Number.isInteger(m.height) && m.height > 0 ? m.height : 400;
   const visual = m.type === 'video'
-    ? `<video controls playsinline preload="metadata"${m.poster ? ` poster="${safeUrl(m.poster)}"` : ''} width="${width}" height="${height}" aria-label="${escape(m.alt || project.title)}"><source src="${src}">Your browser does not support this video.</video>`
+    ? m.autoplay
+      ? `<video autoplay muted loop playsinline preload="metadata" data-autoplay="true"${m.poster ? ` poster="${safeUrl(m.poster)}"` : ''} width="${width}" height="${height}" aria-label="${escape(m.alt || project.title)}"><source src="${src}" type="video/mp4">Your browser does not support this video.</video>`
+      : `<video controls playsinline preload="metadata"${m.poster ? ` poster="${safeUrl(m.poster)}"` : ''} width="${width}" height="${height}" aria-label="${escape(m.alt || project.title)}"><source src="${src}">Your browser does not support this video.</video>`
     : `<img src="${src}" alt="${escape(m.alt || project.title)}" width="${width}" height="${height}" loading="lazy" decoding="async">`;
   const fit = src && m.type !== 'video' ? m.fit === 'cover' ? ' project-media-cover' : m.fit === 'natural' ? ' project-media-natural' : '' : '';
   const ratio = src && m.type === 'video' ? ` style="aspect-ratio: ${width} / ${height}"` : '';
   return `<figure class="project-media${fit}"${ratio}>${visual}</figure>`;
 }
-function projectCard(project, index) {
+function formatAuthors(authors, selfName) {
+  const safe = escape(authors);
+  const target = escape(selfName || '');
+  return target ? safe.replaceAll(target, `<strong>${target}</strong>`) : safe;
+}
+function projectCard(project, index, selfName = '') {
   return `<article class="project" id="${escape(project.id || `project-${index + 1}`)}">
     ${media(project)}
     <div class="project-copy">
       <h3>${escape(project.title)}</h3>
-      ${project.authors ? `<p class="authors">${escape(project.authors)}</p>` : ''}
+      ${project.authors ? `<p class="authors">${formatAuthors(project.authors, selfName)}</p>` : ''}
       ${project.venue || project.year ? `<p class="project-meta">${project.venue ? `<span class="project-venue">${escape(project.venue)}</span>` : ''}${project.year ? `<span class="project-year">${escape(project.year)}</span>` : ''}</p>` : ''}
       ${project.summary ? `<p class="project-summary">${escape(project.summary)}</p>` : ''}
       ${project.links?.length ? `<div class="project-links">${project.links.map(item => link(item.label, item.url, `${escape(item.label)}${icon('arrow')}`, 'resource-link')).join('')}</div>` : ''}
@@ -51,14 +58,14 @@ function timeline(items, id, title, symbol) {
   return `<section class="timeline-section section" id="${id}" aria-labelledby="${id}-title">
     <div class="section-heading"><h2 id="${id}-title">${title}</h2></div>
     <ol class="timeline">${items.map(item => `<li class="timeline-item">
-      <div class="timeline-date">${escape(item.period)}</div>
+      <div class="timeline-date">${escape(item.period).replace(/\n/g, '<br>')}</div>
       <span class="timeline-node" aria-hidden="true"></span>
       <div class="timeline-entry">
         <div class="institution-mark${item.logoTight ? ' institution-mark-tight' : ''}${item.logoCrest ? ' institution-mark-crest' : ''}${item.logoSeal ? ' institution-mark-seal' : ''}" aria-hidden="true">${safeUrl(item.logo) ? `<img src="${safeUrl(item.logo)}" alt="" width="44" height="44" loading="lazy">` : icon(symbol)}</div>
         <div class="timeline-copy"><h3>${item.url ? link(item.institution, item.url) : escape(item.institution)}</h3>
           ${item.role ? `<p class="timeline-role">${escape(item.role)}</p>` : ''}
-          ${item.supervisors?.length ? `<p class="timeline-advisor">Supervisor${item.supervisors.length > 1 ? 's' : ''}: ${item.supervisors.map(person => link(person.name, person.url)).join(' and ')}</p>` : item.advisor ? `<p class="timeline-advisor">${escape(item.advisor)}</p>` : ''}
-          ${item.mentor?.name ? `<p class="timeline-detail">Mentor: ${link(item.mentor.name, item.mentor.url)}</p>` : item.detail ? `<p class="timeline-detail">${escape(item.detail)}</p>` : ''}
+          ${item.supervisors?.length ? `<p class="timeline-advisor">Supervisor${item.supervisors.length > 1 ? 's' : ''}: ${item.supervisors.map(person => person.url ? link(person.name, person.url) : escape(person.name)).join(' and ')}</p>` : item.advisor ? `<p class="timeline-advisor">${escape(item.advisor)}</p>` : ''}
+          ${item.mentors?.length ? `<p class="timeline-detail">Mentor${item.mentors.length > 1 ? 's' : ''}: ${item.mentors.map(person => person.url ? link(person.name, person.url) : escape(person.name)).join(' and ')}</p>` : item.mentor?.name ? `<p class="timeline-detail">Mentor: ${item.mentor.url ? link(item.mentor.name, item.mentor.url) : escape(item.mentor.name)}</p>` : item.detail ? `<p class="timeline-detail">${escape(item.detail)}</p>` : ''}
           ${item.honors?.length ? `<ul class="education-honors" aria-label="Honors and awards">${item.honors.map(award => `<li>${escape(award.name)}${award.years ? `<span class="award-years"> · ${escape(award.years)}</span>` : ''}</li>`).join('')}</ul>` : ''}
         </div>
       </div>
@@ -117,7 +124,7 @@ export function render(data) {
         </figure>
       </section>
       ${hasNews ? `<section class="news section" id="news" aria-labelledby="news-title"><div class="section-heading"><h2 id="news-title">News</h2></div><ol class="news-list">${data.news.map(n => `<li><time${n.datetime ? ` datetime="${escape(n.datetime)}"` : ''}>${escape(n.date)}</time><p>${n.url ? link(n.text, n.url) : escape(n.text)}</p></li>`).join('')}</ol></section>` : ''}
-      ${hasResearch ? `<section class="research section" id="research" aria-labelledby="research-title"><div class="section-heading"><h2 id="research-title">Research &amp; Projects</h2></div><div class="projects">${data.research.map((p, i) => projectCard(p, i)).join('')}</div></section>` : ''}
+      ${hasResearch ? `<section class="research section" id="research" aria-labelledby="research-title"><div class="section-heading"><h2 id="research-title">Research &amp; Projects</h2></div><div class="projects">${data.research.map((p, i) => projectCard(p, i, data.name)).join('')}</div></section>` : ''}
       ${hasExperience || hasEducation || hasTeaching ? `<div class="background" id="background">
         ${hasExperience ? timeline(data.experience, 'experience', 'Research Experience', 'lab') : ''}
         ${hasEducation ? timeline(data.education, 'education', 'Education', 'scholar') : ''}
