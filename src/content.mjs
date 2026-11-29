@@ -112,10 +112,7 @@ export default {
         { name: 'Guiliang Liu', url: 'https://guiliang.me/' },
         { name: 'Kui Jia', url: 'https://sds.cuhk.edu.cn/en/teacher/1159' },
       ],
-      mentors: [
-        { name: 'Yueci Deng', url: 'https://yuecideng.github.io/' },
-        { name: 'Sheng Xu', url: '' },
-      ],
+      mentor: { name: 'Yueci Deng', url: 'https://yuecideng.github.io/' },
       logo: 'images/dexforce-mark.svg', url: 'https://en.dexforce.com/',
     },
     {
