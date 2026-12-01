@@ -139,7 +139,7 @@ export default {
     },
     {
       institution: 'University of California, Berkeley', role: 'Visiting Student · EECS',
-      period: 'Sep–Dec 2024', advisor: '', detail: '', logo: 'images/berkeley-icon.webp', logoTight: true, url: 'https://www.berkeley.edu/',
+      period: 'Aug–Dec 2024', advisor: '', detail: '', logo: 'images/berkeley-icon.webp', logoTight: true, url: 'https://www.berkeley.edu/',
     },
   ],
   teaching: [
