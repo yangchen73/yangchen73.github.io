@@ -130,7 +130,7 @@ export default {
     {
       institution: 'The Chinese University of Hong Kong, Shenzhen',
       role: 'Undergraduate · Electrical and Computer Engineering',
-      period: 'Sep 2022 — Present', advisor: '', detail: '', logo: 'images/cuhk-shenzhen-logo.png', logoCrest: true, url: 'https://www.cuhk.edu.cn/en',
+      period: 'Sep 2022 — Present', advisor: '', detail: 'Computer Engineering Stream', logo: 'images/cuhk-shenzhen-logo.png', logoCrest: true, url: 'https://www.cuhk.edu.cn/en',
       honors: [
         { name: 'Dean’s List', years: '2023, 2024, 2025, 2026' },
         { name: 'Academic Scholarship', years: '2023, 2024' },
