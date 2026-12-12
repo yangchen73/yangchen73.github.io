@@ -12,7 +12,7 @@ export default {
   bio: [
     'Hi there! I’m a final-year undergraduate student at The Chinese University of Hong Kong, Shenzhen, majoring in Electrical and Computer Engineering.',
     'My long-term goal is to build general-purpose robots that operate in complex, changing environments. I’m interested in robot learning and reinforcement learning—specifically how robots learn motor skills efficiently from data and interaction, and adapt and combine them under new goals and physical constraints.',
-    'I’m seeking Ph.D. opportunities starting in Fall 2027. If you think my background could be a good fit for your group, please feel free to reach out.',
+    'I am applying for Fall 2027 Ph.D. and research-oriented M.S. programs in Robot Learning. If you think my background could be a good fit for your group, please feel free to reach out.',
   ],
   interests: [],
   links: [
