@@ -24,14 +24,14 @@ export default {
   research: [
     {
       id: 'neural-motion-generator',
-      title: 'Neural Motion Generator: Learning Ordered Constraint Satisfaction without Demonstrations',
-      venue: 'Preprint',
+      title: 'Neural Motion Generator: Learning Ordered Multi-Goal Motion without Demonstrations',
+      venue: 'arXiv preprint',
       year: '2026',
       authors: 'Chen Yang, Yueci Deng, Zhiyuan Hong, Xudong Han, Jian Chen, Jietao Chen, Kui Jia, Guiliang Liu',
       summary: 'A demonstration-free closed-loop motion policy trained from scratch using only differentiable forward kinematics and full-horizon analytic policy gradients to satisfy variable-length, ordered joint and Cartesian constraints.',
       media: { type: 'video', autoplay: true, src: 'videos/nmg-teaser.mp4', poster: 'images/nmg-teaser-poster.jpg', alt: 'Zero-shot closed-loop rollouts of Neural Motion Generator on Franka FR3 and PiPER V100.', width: 960, height: 600 },
       links: [
-        { label: 'Paper', url: 'https://gs-world.github.io/nmg/paper.pdf' },
+        { label: 'Paper', url: 'https://arxiv.org/abs/2612.18506' },
         { label: 'Project Page', url: 'https://gs-world.github.io/nmg/' },
       ],
     },
