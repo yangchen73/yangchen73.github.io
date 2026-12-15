@@ -164,8 +164,8 @@
   {01/2026 -- 05/2026, 10/2026 -- Present}
   {Advisor: Prof. Guiliang Liu}
 \begin{cvbullets}
-  \item Led a demonstration-free closed-loop motion policy trained from scratch via differentiable forward kinematics and full-horizon analytic policy gradients (APG), achieving 86.7\% strict success vs.\ $<$0.6\% for PPO.
-  \item Designed a reflected joint-chain sampler for kinematically feasible goal sequences and a constant-cost four-token Transformer for variable-length joint, position, orientation, and full-pose constraints.
+  \item Led a demonstration-free closed-loop motion policy trained from scratch via differentiable forward kinematics and full-horizon analytic policy gradients (APG), achieving 86.9\% strict success vs.\ $<$0.6\% for PPO.
+  \item Designed a joint-walk witness sampler for solvable goal sequences and a normalize-then-mask four-token Transformer for ordered joint, position, orientation, and full-pose goals at constant $O(1)$ per-step compute.
   \item Built NMG-Bench in EmbodiChain, demonstrating $>$98\% zero-shot free-space success, length extrapolation, closed-loop disturbance recovery, and up to 8.4$\times$ faster single-query planning than cuRobo.
 \end{cvbullets}
 
@@ -207,7 +207,7 @@
   {Research Intern}
   {01/2026 -- 05/2026, 10/2026 -- Present}
 \begin{cvbullets}
-  \item Core contributor to EmbodiChain \cvlink{https://github.com/DexForce/EmbodiChain}{Code}, DexForce's open-source GPU-accelerated embodied AI platform; led the architectural redesign of its reinforcement learning framework around decoupled, TensorDict-based components.
+  \item Core contributor to EmbodiChain \cvlink{https://github.com/DexForce/EmbodiChain}{Code}\,\,\cvlink{https://arxiv.org/abs/2612.18550}{Technical Report}, DexForce's open-source GPU-accelerated embodied AI platform; led the architectural redesign of its reinforcement learning framework around decoupled, TensorDict-based components.
   \item Unified sampling-based and differentiable RL under shared evaluation, logging, and checkpointing, coordinating team development to support 20 tasks across quadruped/humanoid locomotion, motion tracking, assembly, and dexterous manipulation.
 \end{cvbullets}
 
