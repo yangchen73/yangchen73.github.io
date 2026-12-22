@@ -135,7 +135,7 @@ export default {
       period: 'Sep 2022 — Present', advisor: '', detail: 'Computer Engineering Stream', logo: 'images/cuhk-shenzhen-logo.png', logoCrest: true, url: 'https://www.cuhk.edu.cn/en',
       honors: [
         { name: 'Dean’s List', years: '2023, 2024, 2025, 2026' },
-        { name: 'Academic Scholarship', years: '2023, 2024' },
+        { name: 'Academic Performance Scholarship', years: '2023, 2024, 2026' },
         { name: 'Creativity and Innovation Award', years: '2024' },
       ],
     },
